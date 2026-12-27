@@ -2,72 +2,98 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuickSearch</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
 
-  <!-- ── Header ──────────────────────────────────── -->
-  <header>
-    <div class="header-left">
-      <svg class="header-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/>
-        <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span class="header-title">QuickSearch</span>
+  <header class="masthead">
+    <div class="masthead-title">QuickSearch</div>
+    <div class="masthead-meta">
+      <span class="masthead-ver" id="versionBadge">v3.2</span>
+      <img class="masthead-icon" src="../icons/icon-32.png" alt="" width="22" height="22" />
     </div>
-    <span class="header-version">v1.0</span>
   </header>
 
-  <!-- ── Trigger Keyword ─────────────────────────── -->
-  <section class="section">
-    <label class="label">Trigger Keyword</label>
-    <div class="keyword-row">
-      <div class="keyword-chip" id="keywordChip">@s</div>
-      <input id="keywordInput" class="input" type="text" placeholder="e.g. @s  @q  @find" maxlength="16" spellcheck="false" />
-    </div>
-    <p class="hint">After changing, also update at <strong>about:preferences#search</strong> → One-Click Search Engines.</p>
-  </section>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="home">Address bar</button>
+    <button class="tab-btn" role="tab" data-tab="engines">Engines</button>
+    <button class="tab-btn" role="tab" data-tab="about">About</button>
+  </nav>
 
-  <hr />
+  <main class="panels">
 
-  <!-- ── Default Engine ─────────────────────────── -->
-  <section class="section">
-    <label class="label">Default Engine <span class="label-sub">— used when no prefix is typed</span></label>
-    <div class="engine-grid" id="engineGrid"></div>
-  </section>
+    <!-- ── Address bar ────────────────────────────────────────────── -->
+    <section class="panel active" id="panel-home" role="tabpanel">
 
-  <hr />
+      <div class="banner" id="statusBanner" hidden>
+        <div class="banner-title" id="statusTitle"></div>
+        <div class="banner-text" id="statusText"></div>
+        <button class="btn-ink" id="activateBtn" hidden>Grant access</button>
+      </div>
 
-  <!-- ── Engine Reference ───────────────────────── -->
-  <section class="section">
-    <label class="label">Prefix Reference</label>
+      <div class="hero">
+        <div class="omnibox" id="omnibox">
+          <span class="omnibox-favicon" aria-hidden="true"></span>
+          <input id="demoInput" class="omnibox-input" type="text"
+                 value="!ddg best headphones 2026"
+                 autocomplete="off" spellcheck="false" aria-label="Try a shortcut" />
+        </div>
+        <div class="route" id="route" aria-live="polite"></div>
+      </div>
 
-    <p class="ref-heading">AI Models &mdash; use <code class="code-ai">:</code></p>
-    <div class="ref-list" id="refAi"></div>
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">Search</span>
+          <span class="section-key">type <b>!</b></span>
+        </div>
+        <div class="chips" id="searchChips"></div>
+      </div>
 
-    <p class="ref-heading" style="margin-top:12px">Search Engines &mdash; use <code class="code-search">!</code></p>
-    <div class="ref-list" id="refSearch"></div>
-  </section>
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">Ask AI</span>
+          <span class="section-key">type <b>:</b></span>
+        </div>
+        <div class="chips" id="aiChips"></div>
+      </div>
 
-  <hr />
+      <p class="footnote">Your browser keeps its own search engine. Only lines that start with a shortcut are rerouted.</p>
+    </section>
 
-  <!-- ── Enabled Engines ────────────────────────── -->
-  <section class="section">
-    <label class="label">Suggestions <span class="label-sub">— toggle engines shown as hints</span></label>
-    <div class="toggle-list" id="toggleList"></div>
-  </section>
+    <!-- ── Engines ────────────────────────────────────────────────── -->
+    <section class="panel" id="panel-engines" role="tabpanel">
+      <div class="filter-row">
+        <input id="engineSearch" class="filter-input" type="text" placeholder="Filter engines" autocomplete="off" />
+        <span class="filter-count" id="engineCount"></span>
+      </div>
+      <div class="engine-table" id="engineList"></div>
+    </section>
 
-  <!-- ── Save ───────────────────────────────────── -->
-  <div class="save-bar">
-    <button id="saveBtn" class="btn-save">Save</button>
-  </div>
+    <!-- ── About ──────────────────────────────────────────────────── -->
+    <section class="panel" id="panel-about" role="tabpanel">
+      <div class="about-lead">QuickSearch v3.2.0</div>
+      <p class="about-copy">Shortcuts are matched inside the network stack, before any page loads. Nothing leaves your machine: no telemetry, no remote requests, no accounts.</p>
+
+      <div class="kv">
+        <div class="kv-row"><span class="kv-k">Search</span><span class="kv-v">10 engines under <code>!</code></span></div>
+        <div class="kv-row"><span class="kv-k">Ask AI</span><span class="kv-v">4 models under <code>:</code></span></div>
+        <div class="kv-row"><span class="kv-k">Matches</span><span class="kv-v">Google, Bing, DuckDuckGo, Brave, Startpage, Ecosia, Qwant, Mojeek, Yandex, Kagi</span></div>
+        <div class="kv-row"><span class="kv-k">Plain text</span><span class="kv-v">your browser's own engine, untouched</span></div>
+      </div>
+
+      <div class="about-actions">
+        <button id="exportBtn" class="btn-line">Export</button>
+        <button id="importBtn" class="btn-line">Import</button>
+        <button id="resetBtn" class="btn-line btn-line-danger">Reset</button>
+      </div>
+    </section>
+
+  </main>
 
   <div class="toast" id="toast">Saved</div>
 
-  <script src="../engines.js"></script>
-  <script src="popup.js"></script>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

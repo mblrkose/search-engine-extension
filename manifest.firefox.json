@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "QuickSearch – Direct ! & : Launcher",
+  "version": "3.2.0",
+  "description": "Type !prefix or :prefix directly in the address bar — no keyword. Instant redirects to 14 search engines and AI models.",
+  "author": "QuickSearch Extension",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_title": "QuickSearch",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://duckduckgo.com/*",
+    "https://www.bing.com/*",
+    "https://search.brave.com/*",
+    "https://www.startpage.com/*",
+    "https://www.ecosia.org/*",
+    "https://www.qwant.com/*",
+    "https://www.mojeek.com/*",
+    "https://yandex.com/*",
+    "https://kagi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quicksearch@extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

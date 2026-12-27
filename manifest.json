@@ -1,69 +1,67 @@
 {
-  "manifest_version": 2,
-  "name": "QuickSearch – Multi-Engine Launcher",
-  "version": "1.0.1",
-  "description": "Type your shortcut in the address bar to instantly search any engine or ask any AI model.",
+  "manifest_version": 3,
+  "name": "QuickSearch – Direct ! & : Launcher",
+  "version": "3.2.0",
+  "description": "Type !prefix or :prefix directly in the address bar — no keyword. Instant redirects to 14 search engines and AI models.",
   "author": "QuickSearch Extension",
-
   "icons": {
-    "48":  "icons/icon-48.png",
-    "96":  "icons/icon-96.png",
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-
-  "browser_action": {
+  "action": {
     "default_icon": {
-      "48":  "icons/icon-48.png",
-      "96":  "icons/icon-96.png"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
     },
-    "default_title": "QuickSearch Settings",
+    "default_title": "QuickSearch",
     "default_popup": "popup/popup.html"
   },
-
-  "omnibox": {
-    "keyword": "@s"
-  },
-
   "background": {
-    "scripts": ["engines.js", "background.js"],
-    "persistent": false
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js",
+    "type": "module"
   },
-
-  "content_scripts": [
-    {
-      "matches": ["https://chatgpt.com/*"],
-      "js": ["content/chatgpt.js"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["https://gemini.google.com/*"],
-      "js": ["content/gemini.js"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["https://claude.ai/*"],
-      "js": ["content/claude.js"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["https://www.perplexity.ai/*"],
-      "js": ["content/perplexity.js"],
-      "run_at": "document_idle"
-    }
-  ],
-
   "permissions": [
     "storage",
-    "tabs",
-    "activeTab"
+    "declarativeNetRequestWithHostAccess"
   ],
-
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://duckduckgo.com/*",
+    "https://www.bing.com/*",
+    "https://search.brave.com/*",
+    "https://www.startpage.com/*",
+    "https://www.ecosia.org/*",
+    "https://www.qwant.com/*",
+    "https://www.mojeek.com/*",
+    "https://yandex.com/*",
+    "https://kagi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "quicksearch@extension",
-      "strict_min_version": "91.0",
+      "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }
